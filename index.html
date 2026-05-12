@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Royal Bank of India — Dashboard</title>
+  <meta name="description" content="Royal Bank of India premium banking dashboard" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M6 19h12v2H6z" />
+          <path d="M6 17L4 7l5 4 3-7 3 7 5-4-2 10z" />
+        </svg>
+      </div>
+      <span class="logo-text">Royal Bank of India</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-view="dashboard"><span class="nav-icon">⊞</span><span
+          class="nav-label">Dashboard</span></a>
+      <a href="#" class="nav-item" data-view="accounts"><span class="nav-icon">◈</span><span
+          class="nav-label">Accounts</span></a>
+      <a href="#" class="nav-item" data-view="transactions"><span class="nav-icon">↕</span><span
+          class="nav-label">Transactions</span></a>
+      <a href="#" class="nav-item" data-view="analytics"><span class="nav-icon">◎</span><span
+          class="nav-label">Analytics</span></a>
+      <a href="#" class="nav-item" data-view="cards"><span class="nav-icon">▣</span><span
+          class="nav-label">Cards</span></a>
+      <a href="#" class="nav-item" data-view="investments"><span class="nav-icon">◬</span><span
+          class="nav-label">Investments</span></a>
+      <a href="#" class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span
+          class="nav-label">Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-avatar">AM</div>
+      <div class="user-info">
+        <div class="user-name">Alex Morgan</div>
+        <div class="user-plan">Premium Plan</div>
+      </div>
+      <button class="logout-btn" aria-label="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar">☰</button>
+        <div class="page-title">
+          <h1 id="page-heading">Dashboard</h1>
+          <p class="page-subtitle" id="page-subtitle">Welcome back, Alex</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box"><span class="search-icon">⌕</span><input type="text" id="search-input"
+            placeholder="Search..." aria-label="Search" /></div>
+        <button class="icon-btn" id="notif-btn" aria-label="Notifications">🔔<span class="badge">3</span></button>
+        <div class="avatar-sm">AM</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <div class="view active" id="view-dashboard">
+      <section class="stats-row">
+        <div class="stat-card primary">
+          <div class="stat-label">Total Balance</div>
+          <div class="stat-value" id="s-balance">$48,291.50</div>
+          <div class="stat-change positive">▲ +2.4% this month</div><canvas class="sparkline" id="sp-balance"
+            width="120" height="40"></canvas>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Monthly Income</div>
+          <div class="stat-value" id="s-income">$8,750.00</div>
+          <div class="stat-change positive">▲ +12% vs last month</div><canvas class="sparkline" id="sp-income"
+            width="120" height="40"></canvas>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Monthly Expenses</div>
+          <div class="stat-value" id="s-expense">$3,240.80</div>
+          <div class="stat-change negative">▼ +8% vs last month</div><canvas class="sparkline" id="sp-expense"
+            width="120" height="40"></canvas>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Savings</div>
+          <div class="stat-value" id="s-savings">$12,500.00</div>
+          <div class="stat-change positive">▲ +5.1% growth</div><canvas class="sparkline" id="sp-savings" width="120"
+            height="40"></canvas>
+        </div>
+      </section>
+      <section class="mid-section">
+        <div class="panel chart-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Cash Flow</h2>
+            <div class="tab-group" role="tablist">
+              <button class="tab-btn active" data-period="6m" role="tab" aria-selected="true">6M</button>
+              <button class="tab-btn" data-period="1y" role="tab" aria-selected="false">1Y</button>
+              <button class="tab-btn" data-period="all" role="tab" aria-selected="false">All</button>
+            </div>
+          </div>
+          <div class="chart-legend"><span class="legend-item"><span
+                class="legend-dot legend-income"></span>Income</span><span class="legend-item"><span
+                class="legend-dot legend-expense"></span>Expenses</span></div>
+          <div class="chart-wrap-tall"><canvas id="cashflow-chart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Quick Transfer</h2>
+          </div>
+          <div class="quick-transfer">
+            <div class="transfer-avatars" id="transfer-avatars"></div>
+            <div class="form-group"><label>Amount</label>
+              <div class="input-prefix"><span>₹</span><input type="number" id="qt-amount" placeholder="0.00" /></div>
+            </div>
+            <div class="form-group"><label>Note</label><input type="text" id="qt-note" placeholder="Add a note..." />
+            </div>
+            <button class="btn-primary" id="qt-send">Send Money →</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Recent Transactions</h2><button class="text-btn" data-view="transactions">View
+            All</button>
+        </div>
+        <ul class="tx-list" id="dash-tx-list"></ul>
+      </section>
+    </div>
+
+    <!-- ACCOUNTS VIEW -->
+    <div class="view" id="view-accounts">
+      <div class="accounts-grid" id="accounts-grid"></div>
+      <div class="panel panel-mt">
+        <div class="panel-header">
+          <h2 class="panel-title">Account Activity</h2>
+        </div>
+        <div class="chart-wrap-xlarge"><canvas id="account-chart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS VIEW -->
+    <div class="view" id="view-transactions">
+      <div class="tx-action-row">
+        <button class="action-card" id="open-deposit">
+          <div class="action-icon action-deposit">↓</div><span>Deposit</span>
+        </button>
+        <button class="action-card" id="open-withdraw">
+          <div class="action-icon action-withdraw">↑</div><span>Withdraw</span>
+        </button>
+        <button class="action-card" id="open-transfer">
+          <div class="action-icon action-transfer">⇄</div><span>Transfer</span>
+        </button>
+        <button class="action-card" id="open-pay">
+          <div class="action-icon action-pay">⊕</div><span>Pay Bill</span>
+        </button>
+      </div>
+
+      <!-- Deposit Modal -->
+      <div class="modal-overlay" id="modal-deposit">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>💰 Deposit Money</h3><button class="modal-close" data-modal="modal-deposit">✕</button>
+          </div>
+          <div class="form-group"><label for="dep-account">Account</label>
+            <select id="dep-account" title="Select account for deposit" aria-label="Account for deposit">
+              <option>Savings Account — ••4521</option>
+              <option>Current Account — ••8812</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Amount (₹)</label><input type="number" id="dep-amount"
+              placeholder="Enter amount" /></div>
+          <div class="form-group"><label>Description</label><input type="text" id="dep-desc"
+              placeholder="Description (optional)" /></div>
+          <button class="btn-primary btn-green" id="confirm-deposit">Confirm Deposit</button>
+        </div>
+      </div>
+
+      <!-- Withdraw Modal -->
+      <div class="modal-overlay" id="modal-withdraw">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>💸 Withdraw Money</h3><button class="modal-close" data-modal="modal-withdraw">✕</button>
+          </div>
+          <div class="form-group"><label for="wd-account">Account</label>
+            <select id="wd-account" title="Select account for withdrawal" aria-label="Account for withdrawal">
+              <option>Savings Account — ••4521</option>
+              <option>Current Account — ••8812</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Amount (₹)</label><input type="number" id="wd-amount"
+              placeholder="Enter amount" /></div>
+          <div class="form-group"><label>Description</label><input type="text" id="wd-desc"
+              placeholder="Description (optional)" /></div>
+          <button class="btn-primary btn-red" id="confirm-withdraw">Confirm Withdrawal</button>
+        </div>
+      </div>
+
+      <!-- Transfer Modal -->
+      <div class="modal-overlay" id="modal-transfer">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>⇄ Transfer Funds</h3><button class="modal-close" data-modal="modal-transfer">✕</button>
+          </div>
+          <div class="form-group"><label for="tr-from">From Account</label><select id="tr-from"
+              title="Select source account" aria-label="Transfer from account">
+              <option>Savings — ••4521</option>
+              <option>Current — ••8812</option>
+            </select></div>
+          <div class="form-group"><label>To Account / UPI</label><input type="text"
+              placeholder="Account no or UPI ID" /></div>
+          <div class="form-group"><label>Amount (₹)</label><input type="number" placeholder="Enter amount" /></div>
+          <button class="btn-primary">Transfer Now</button>
+        </div>
+      </div>
+
+      <!-- Pay Bill Modal -->
+      <div class="modal-overlay" id="modal-pay">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>⊕ Pay Bill</h3><button class="modal-close" data-modal="modal-pay">✕</button>
+          </div>
+          <div class="form-group"><label for="pay-biller">Biller</label><select id="pay-biller" title="Select biller"
+              aria-label="Select biller">
+              <option>Electricity</option>
+              <option>Water</option>
+              <option>Internet</option>
+              <option>Mobile Recharge</option>
+            </select></div>
+          <div class="form-group"><label>Consumer Number</label><input type="text"
+              placeholder="Enter consumer number" /></div>
+          <div class="form-group"><label>Amount (₹)</label><input type="number" placeholder="Enter amount" /></div>
+          <button class="btn-primary">Pay Now</button>
+        </div>
+      </div>
+
+      <div class="panel panel-mt">
+        <div class="panel-header">
+          <h2 class="panel-title">All Transactions</h2>
+          <div class="tab-group">
+            <button class="tab-btn active" data-filter="all">All</button>
+            <button class="tab-btn" data-filter="income">Credits</button>
+            <button class="tab-btn" data-filter="expense">Debits</button>
+          </div>
+        </div>
+        <ul class="tx-list" id="full-tx-list"></ul>
+      </div>
+    </div>
+
+    <!-- ANALYTICS VIEW -->
+    <div class="view" id="view-analytics">
+      <div class="analytics-top">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Income vs Expenses</h2>
+          </div>
+          <div class="chart-wrap-xlarge"><canvas id="bar-chart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Spending by Category</h2>
+          </div>
+          <div class="donut-wrap"><canvas id="donut-chart"></canvas>
+            <div class="donut-center">
+              <div class="donut-total">₹3,241</div>
+              <div class="donut-label">Spent</div>
+            </div>
+          </div>
+          <ul class="budget-list" id="budget-list"></ul>
+        </div>
+      </div>
+      <div class="panel panel-mt">
+        <div class="panel-header">
+          <h2 class="panel-title">Monthly Trend</h2>
+        </div>
+        <div class="chart-wrap-tall"><canvas id="trend-chart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- CARDS VIEW -->
+    <div class="view" id="view-cards">
+      <div class="cards-tabs"><button class="tab-btn active" data-card-tab="credit">Credit Cards</button><button
+          class="tab-btn" data-card-tab="debit">Debit Cards</button></div>
+      <div class="cards-content" id="cards-content"></div>
+    </div>
+
+    <!-- INVESTMENTS VIEW -->
+    <div class="view" id="view-investments">
+      <div class="inv-stats" id="inv-stats"></div>
+      <div class="mid-section panel-mt">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Portfolio Performance</h2>
+          </div>
+          <div class="chart-wrap-xlarge"><canvas id="inv-chart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Holdings</h2>
+          </div>
+          <ul class="holdings-list" id="holdings-list"></ul>
+        </div>
+      </div>
+      <div class="panel panel-mt">
+        <div class="panel-header">
+          <h2 class="panel-title">Market Watch</h2>
+        </div>
+        <div class="market-grid" id="market-grid"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div class="view" id="view-settings">
+      <div class="settings-grid">
+        <div class="panel settings-panel">
+          <h3 class="settings-section-title">👤 Profile</h3>
+          <div class="profile-pic-row">
+            <div class="profile-pic">AM</div><button class="text-btn">Change Photo</button>
+          </div>
+          <div class="form-group"><label for="set-name">Full Name</label><input type="text" id="set-name"
+              value="Alex Morgan" title="Full name" aria-label="Full name" /></div>
+          <div class="form-group"><label for="set-email">Email</label><input type="email" id="set-email"
+              value="alex.morgan@email.com" title="Email address" aria-label="Email address" /></div>
+          <div class="form-group"><label for="set-phone">Phone</label><input type="tel" id="set-phone"
+              value="+91 98765 43210" title="Phone number" aria-label="Phone number" /></div>
+          <button class="btn-primary">Save Changes</button>
+        </div>
+        <div class="panel settings-panel">
+          <h3 class="settings-section-title">🔒 Security</h3>
+          <div class="toggle-row"><span>Two-Factor Authentication</span><label class="toggle"
+              aria-label="Two-Factor Authentication"><input type="checkbox" title="Two-Factor Authentication"
+                checked /><span class="toggle-slider"></span></label></div>
+          <div class="toggle-row"><span>Biometric Login</span><label class="toggle" aria-label="Biometric Login"><input
+                type="checkbox" title="Biometric Login" checked /><span class="toggle-slider"></span></label></div>
+          <div class="toggle-row"><span>Transaction Alerts</span><label class="toggle"
+              aria-label="Transaction Alerts"><input type="checkbox" title="Transaction Alerts" checked /><span
+                class="toggle-slider"></span></label></div>
+          <div class="toggle-row"><span>Login Notifications</span><label class="toggle"
+              aria-label="Login Notifications"><input type="checkbox" title="Login Notifications" /><span
+                class="toggle-slider"></span></label></div>
+          <div class="form-group form-group-mt"><label for="set-pin-current">Change PIN</label><input type="password"
+              id="set-pin-current" placeholder="Current PIN" title="Current PIN" aria-label="Current PIN" /></div>
+          <div class="form-group"><label for="set-pin-new">New PIN</label><input type="password" id="set-pin-new"
+              placeholder="New PIN" title="New PIN" aria-label="New PIN" /></div>
+          <button class="btn-primary">Update PIN</button>
+        </div>
+        <div class="panel settings-panel">
+          <h3 class="settings-section-title">🔔 Notifications</h3>
+          <div class="toggle-row"><span>Email Alerts</span><label class="toggle" aria-label="Email Alerts"><input
+                type="checkbox" title="Email Alerts" checked /><span class="toggle-slider"></span></label></div>
+          <div class="toggle-row"><span>SMS Alerts</span><label class="toggle" aria-label="SMS Alerts"><input
+                type="checkbox" title="SMS Alerts" checked /><span class="toggle-slider"></span></label></div>
+          <div class="toggle-row"><span>Push Notifications</span><label class="toggle"
+              aria-label="Push Notifications"><input type="checkbox" title="Push Notifications" checked /><span
+                class="toggle-slider"></span></label></div>
+          <div class="toggle-row"><span>Marketing Emails</span><label class="toggle"
+              aria-label="Marketing Emails"><input type="checkbox" title="Marketing Emails" /><span
+                class="toggle-slider"></span></label></div>
+        </div>
+        <div class="panel settings-panel">
+          <h3 class="settings-section-title">🎨 Preferences</h3>
+          <div class="form-group"><label for="pref-lang">Language</label><select id="pref-lang" title="Select language"
+              aria-label="Language">
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Tamil</option>
+            </select></div>
+          <div class="form-group"><label for="pref-currency">Currency Display</label><select id="pref-currency"
+              title="Select currency" aria-label="Currency Display">
+              <option>₹ Indian Rupee</option>
+              <option>$ US Dollar</option>
+            </select></div>
+          <div class="form-group"><label for="pref-date">Date Format</label><select id="pref-date"
+              title="Select date format" aria-label="Date Format">
+              <option>DD/MM/YYYY</option>
+              <option>MM/DD/YYYY</option>
+            </select></div>
+          <div class="toggle-row"><span>Dark Mode</span><label class="toggle" aria-label="Dark Mode"><input
+                type="checkbox" title="Dark Mode" checked /><span class="toggle-slider"></span></label></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

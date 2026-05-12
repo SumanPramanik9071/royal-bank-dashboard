@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Create Account — Royal Bank of India</title>
+  <meta name="description" content="Create your Royal Bank of India account and get started today." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="auth-wrapper">
+
+    <!-- Left Panel -->
+    <div class="auth-left">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"
+            stroke-linejoin="round">
+            <path d="M6 19h12v2H6z" />
+            <path d="M6 17L4 7l5 4 3-7 3 7 5-4-2 10z" />
+          </svg>
+        </div>
+        <span class="brand-name">Royal Bank of India</span>
+      </div>
+      <div class="auth-left-content">
+        <h1 class="auth-tagline">Start your<br /><span class="gradient-text">financial journey.</span></h1>
+        <p class="auth-desc">Join over 2 million customers who trust Royal Bank of India for their everyday banking
+          needs.</p>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>Create your account</strong>
+              <p>Fill in your basic details</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>Verify your identity</strong>
+              <p>Quick KYC with Aadhaar / PAN</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Start banking</strong>
+              <p>Instant account activation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-left-footer">
+        <span>© 2026 Royal Bank of India. All rights reserved.</span>
+      </div>
+    </div>
+
+    <!-- Right Panel — Sign Up Form -->
+    <div class="auth-right">
+      <div class="auth-card auth-card-wide">
+        <div class="auth-card-header">
+          <h2>Create account</h2>
+          <p>Fill in your details to get started</p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+          <div class="step-dot active" id="si-1"><span>1</span></div>
+          <div class="step-line" id="sl-1"></div>
+          <div class="step-dot" id="si-2"><span>2</span></div>
+          <div class="step-line" id="sl-2"></div>
+          <div class="step-dot" id="si-3"><span>3</span></div>
+        </div>
+
+        <form class="auth-form" id="signup-form" novalidate>
+
+          <!-- STEP 1: Personal Info -->
+          <div class="form-step active" id="step-1">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="su-fname">First Name</label>
+                <div class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="su-fname" placeholder="First name" required aria-label="First Name"
+                    title="First Name" />
+                </div>
+                <span class="field-error" id="err-fname"></span>
+              </div>
+              <div class="form-group">
+                <label for="su-lname">Last Name</label>
+                <div class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="su-lname" placeholder="Last name" required aria-label="Last Name"
+                    title="Last Name" />
+                </div>
+                <span class="field-error" id="err-lname"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="su-email">Email Address</label>
+              <div class="input-wrap">
+                <span class="input-icon">✉</span>
+                <input type="email" id="su-email" placeholder="you@example.com" required aria-label="Email Address"
+                  title="Email Address" />
+              </div>
+              <span class="field-error" id="err-su-email"></span>
+            </div>
+            <div class="form-group">
+              <label for="su-phone">Mobile Number</label>
+              <div class="input-wrap">
+                <span class="input-icon">📱</span>
+                <span class="input-prefix-code">+91</span>
+                <input type="tel" id="su-phone" placeholder="9876543210" required aria-label="Mobile Number"
+                  title="Mobile Number" class="input-phone" />
+              </div>
+              <span class="field-error" id="err-su-phone"></span>
+            </div>
+            <button type="button" class="btn-auth" id="next-1">Continue →</button>
+          </div>
+
+          <!-- STEP 2: Account Setup -->
+          <div class="form-step" id="step-2">
+            <div class="form-group">
+              <label for="su-acctype">Account Type</label>
+              <div class="input-wrap">
+                <span class="input-icon">🏦</span>
+                <select id="su-acctype" aria-label="Account Type" title="Select account type">
+                  <option value="">Select account type</option>
+                  <option value="savings">Savings Account</option>
+                  <option value="current">Current Account</option>
+                  <option value="salary">Salary Account</option>
+                </select>
+              </div>
+              <span class="field-error" id="err-acctype"></span>
+            </div>
+            <div class="form-group">
+              <label for="su-dob">Date of Birth</label>
+              <div class="input-wrap">
+                <span class="input-icon">📅</span>
+                <input type="date" id="su-dob" required aria-label="Date of Birth" title="Date of Birth" />
+              </div>
+              <span class="field-error" id="err-dob"></span>
+            </div>
+            <div class="form-group">
+              <label for="su-pan">PAN Number</label>
+              <div class="input-wrap">
+                <span class="input-icon">🪪</span>
+                <input type="text" id="su-pan" placeholder="ABCDE1234F" maxlength="10" class="input-uppercase" required
+                  aria-label="PAN Number" title="PAN Number" />
+              </div>
+              <span class="field-error" id="err-pan"></span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-auth btn-outline" id="back-1">← Back</button>
+              <button type="button" class="btn-auth" id="next-2">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Set Password -->
+          <div class="form-step" id="step-3">
+            <div class="form-group">
+              <label for="su-pw">Create Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="su-pw" placeholder="Minimum 8 characters" required
+                  aria-label="Create Password" title="Create Password" />
+                <button type="button" class="toggle-pw" id="toggle-pw-1"
+                  aria-label="Toggle password visibility">👁</button>
+              </div>
+              <div class="pw-strength" id="pw-strength">
+                <div class="pw-bar" id="pw-bar"></div>
+              </div>
+              <span class="pw-label" id="pw-label"></span>
+              <span class="field-error" id="err-su-pw"></span>
+            </div>
+            <div class="form-group">
+              <label for="su-pw2">Confirm Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="su-pw2" placeholder="Re-enter your password" required
+                  aria-label="Confirm Password" title="Confirm Password" />
+                <button type="button" class="toggle-pw" id="toggle-pw-2"
+                  aria-label="Toggle confirm password visibility">👁</button>
+              </div>
+              <span class="field-error" id="err-su-pw2"></span>
+            </div>
+            <label class="checkbox-label checkbox-agree">
+              <input type="checkbox" id="su-agree" title="Agree to terms" aria-label="Agree to terms and conditions" />
+              <span class="checkmark"></span>
+              I agree to the <a href="#" class="link">Terms & Conditions</a> and <a href="#" class="link">Privacy
+                Policy</a>
+            </label>
+            <div class="btn-row">
+              <button type="button" class="btn-auth btn-outline" id="back-2">← Back</button>
+              <button type="submit" class="btn-auth" id="signup-btn">
+                <span id="signup-btn-text">Create Account</span>
+                <span class="btn-loader hidden" id="signup-loader">⟳</span>
+              </button>
+            </div>
+          </div>
+
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html" class="link">Sign in →</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentStep = 1;
+
+    function goToStep(n) {
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-' + n).classList.add('active');
+      document.querySelectorAll('.step-dot').forEach((d, i) => {
+        d.classList.toggle('active', i < n);
+        d.classList.toggle('done', i < n - 1);
+      });
+      document.querySelectorAll('.step-line').forEach((l, i) => l.classList.toggle('active', i < n - 1));
+      currentStep = n;
+    }
+
+    // ── STEP 1 VALIDATION ────────────────────────────────────────────────────
+    document.getElementById('next-1').addEventListener('click', () => {
+      clearErrors();
+      const fn = document.getElementById('su-fname').value.trim();
+      const ln = document.getElementById('su-lname').value.trim();
+      const em = document.getElementById('su-email').value.trim();
+      const ph = document.getElementById('su-phone').value.trim();
+      let ok = true;
+      if (!fn) { showError('err-fname', 'First name is required.'); ok = false; }
+      if (!ln) { showError('err-lname', 'Last name is required.'); ok = false; }
+      if (!em || !/\S+@\S+\.\S+/.test(em)) { showError('err-su-email', 'Enter a valid email.'); ok = false; }
+      if (!ph || !/^\d{10}$/.test(ph)) { showError('err-su-phone', 'Enter a valid 10-digit mobile number.'); ok = false; }
+      if (ok) goToStep(2);
+    });
+
+    // ── STEP 2 VALIDATION ────────────────────────────────────────────────────
+    document.getElementById('next-2').addEventListener('click', () => {
+      clearErrors();
+      const acc = document.getElementById('su-acctype').value;
+      const dob = document.getElementById('su-dob').value;
+      const pan = document.getElementById('su-pan').value.trim().toUpperCase();
+      let ok = true;
+      if (!acc) { showError('err-acctype', 'Select an account type.'); ok = false; }
+      if (!dob) { showError('err-dob', 'Date of birth is required.'); ok = false; }
+      if (!pan || !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) { showError('err-pan', 'Enter a valid PAN (e.g. ABCDE1234F).'); ok = false; }
+      if (ok) goToStep(3);
+    });
+
+    document.getElementById('back-1').addEventListener('click', () => goToStep(1));
+    document.getElementById('back-2').addEventListener('click', () => goToStep(2));
+
+    // ── PASSWORD STRENGTH ────────────────────────────────────────────────────
+    document.getElementById('su-pw').addEventListener('input', function () {
+      const pw = this.value;
+      const bar = document.getElementById('pw-bar');
+      const lbl = document.getElementById('pw-label');
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      const levels = [['', ''], ['25%', '#f87171'], ['50%', '#fb923c'], ['75%', '#fbbf24'], ['100%', '#34d399']];
+      const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+      bar.style.width = levels[score][0];
+      bar.style.background = levels[score][1];
+      lbl.textContent = labels[score];
+      lbl.style.color = levels[score][1];
+    });
+
+    // ── TOGGLE PASSWORDS ─────────────────────────────────────────────────────
+    ['toggle-pw-1', 'toggle-pw-2'].forEach((id, i) => {
+      document.getElementById(id).addEventListener('click', () => {
+        const inp = document.getElementById(i === 0 ? 'su-pw' : 'su-pw2');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    // ── FORM SUBMIT ──────────────────────────────────────────────────────────
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+      const pw = document.getElementById('su-pw').value;
+      const pw2 = document.getElementById('su-pw2').value;
+      const agreed = document.getElementById('su-agree').checked;
+      let ok = true;
+      if (!pw || pw.length < 8) { showError('err-su-pw', 'Password must be at least 8 characters.'); ok = false; }
+      if (pw !== pw2) { showError('err-su-pw2', 'Passwords do not match.'); ok = false; }
+      if (!agreed) { showToast('Please agree to the Terms & Conditions.', 'error'); ok = false; }
+      if (!ok) return;
+      setLoading(true);
+      await delay(1600);
+      setLoading(false);
+      showToast('Account created! Please log in.', 'success');
+      setTimeout(() => window.location.href = 'login.html', 1500);
+    });
+
+    // ── HELPERS ──────────────────────────────────────────────────────────────
+    function showError(id, msg) { const el = document.getElementById(id); if (el) el.textContent = msg; }
+    function clearErrors() { document.querySelectorAll('.field-error').forEach(el => el.textContent = ''); }
+    function setLoading(on) {
+      document.getElementById('signup-btn-text').textContent = on ? 'Creating…' : 'Create Account';
+      document.getElementById('signup-loader').style.display = on ? 'inline' : 'none';
+      document.getElementById('signup-btn').disabled = on;
+    }
+    function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'toast show ' + type;
+      setTimeout(() => t.className = 'toast', 3000);
+    }
+  </script>
+</body>
+
+</html>
